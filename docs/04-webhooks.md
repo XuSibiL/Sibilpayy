@@ -312,7 +312,7 @@ GET /api/v1/webhooks?invoice_id=inv_123&limit=5
 
 ```php
 <?php
-$base  = 'https://pay.mrsibilman.ir';
+$base  = 'https://sibilweb.ir';
 $token = 'sibil_pay_live_XXXXXXXX';
 $hook  = 'https://mysite.com/sibilpay/callback';
 
@@ -374,11 +374,11 @@ add_action('init', function () {
 // ثبتِ خودکار فقط وقتی خالی است
 function sibilpay_ensure_hook() {
     $token = get_option('sibilpay_api_key');
-    $res   = wp_remote_get('https://pay.mrsibilman.ir/api/v1/store',
+    $res   = wp_remote_get('https://sibilweb.ir/api/v1/store',
                  ['headers' => ['Authorization' => "Bearer $token"]]);
     $me    = json_decode(wp_remote_retrieve_body($res), true);
     if (($me['data']['webhook_url'] ?? null) === null) {
-        wp_remote_request('https://pay.mrsibilman.ir/api/v1/store', [
+        wp_remote_request('https://sibilweb.ir/api/v1/store', [
             'method'  => 'PATCH',
             'headers' => ['Authorization' => "Bearer $token", 'Content-Type' => 'application/json'],
             'body'    => wp_json_encode(['webhook_url' => home_url('/sibilpay/callback')]),
@@ -391,7 +391,7 @@ function sibilpay_ensure_hook() {
 
 ```js
 const crypto = require('crypto');
-const BASE = 'https://pay.mrsibilman.ir';
+const BASE = 'https://sibilweb.ir';
 const TOKEN = process.env.SIBILPAY_TOKEN;
 const HOOK = 'https://mysite.com/sibilpay/callback';
 const H = { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' };
@@ -425,7 +425,7 @@ app.post('/sibilpay/callback', express.raw({ type: '*/*' }), (req, res) => {
 import hmac, hashlib, httpx
 from fastapi import FastAPI, Request, HTTPException
 
-BASE, TOKEN = "https://pay.mrsibilman.ir", "sibil_pay_live_XXXXXXXX"
+BASE, TOKEN = "https://sibilweb.ir", "sibil_pay_live_XXXXXXXX"
 HOOK = "https://mysite.com/sibilpay/callback"
 H = {"Authorization": f"Bearer {TOKEN}"}
 
@@ -454,7 +454,7 @@ async def hook(request: Request):
 ### ۵) Kotlin و Java (اندروید)
 
 ```kotlin
-val base = "https://pay.mrsibilman.ir"
+val base = "https://sibilweb.ir"
 val hook = "https://mysite.com/sibilpay/callback"
 
 // خواندن، بعد فقط در صورتِ خالی‌بودن نوشتن
@@ -528,7 +528,7 @@ func ensurewebhook() error {
 require "net/http"; require "json"; require "openssl"
 
 def api(method, path, body = nil)
-  uri = URI("https://pay.mrsibilman.ir#{path}")
+  uri = URI("https://sibilweb.ir#{path}")
   req = Net::HTTP.const_get(method.capitalize).new(uri)
   req["Authorization"] = "Bearer #{ENV['SIBILPAY_TOKEN']}"
   req["Content-Type"]  = "application/json"

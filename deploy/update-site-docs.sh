@@ -608,7 +608,7 @@ curl -sS -o /dev/null -w "%{http_code} %{redirect_url}\n" https://pay.example.co
 
   <h3>تأیید خودکار و قاعدهٔ «دامنه#کد»</h3>
   <p>تطبیقِ خودکار وقتی کار می‌کند که پیامکِ بانک از اپ به سرور برسد. ربات کدِ اتصال را
-     این‌طور می‌دهد: <code>pay.mrsibilman.ir#135381</code> — سمتِ چپ آدرسِ سرور،
+     این‌طور می‌دهد: <code>sibilweb.ir#135381</code> — سمتِ چپ آدرسِ سرور،
      سمتِ راست کد. <b>همیشه رشتهٔ کامل را پیست کن</b>؛ با کدِ تنها، اپ روی آدرسِ
      پیش‌فرضِ زمانِ build می‌ماند و «تأیید خودکار» هیچ‌وقت رخ نمی‌دهد.</p>
 </section>
@@ -643,13 +643,13 @@ curl -sS -o /dev/null -w "%{http_code} %{redirect_url}\n" https://pay.example.co
       <tr><td><b>آدرسِ درگاهِ فروشگاه</b></td>
           <td>به مشتری بده؛ در پنل‌های دیگر (فروشگاه‌ساز، وردپرس، رباتِ دیگر) هم
               داخلِ فیلدِ «آدرس درگاه» همین می‌رود</td>
-          <td dir="ltr"><code>https://pay.mrsibilman.ir/g/shop046806</code></td></tr>
+          <td dir="ltr"><code>https://sibilweb.ir/g/shop046806</code></td></tr>
       <tr><td><b>آدرسِ پرداختِ فاکتور</b></td>
           <td>لینکِ همان خرید؛ آن را API در <code>payment_url</code> می‌دهد — خودت نساز</td>
-          <td dir="ltr"><code>https://pay.mrsibilman.ir/pay/inv_…</code></td></tr>
+          <td dir="ltr"><code>https://sibilweb.ir/pay/inv_…</code></td></tr>
       <tr><td><b>آدرسِ API</b></td>
           <td><b>فقط داخلِ کد</b> (سایت/ربات/اپ). هرگز آن را به‌جای آدرسِ درگاه نگذار</td>
-          <td dir="ltr"><code>https://pay.mrsibilman.ir/api/v1</code></td></tr>
+          <td dir="ltr"><code>https://sibilweb.ir/api/v1</code></td></tr>
     </tbody>
   </table>
   <p style="background:#fff6e5;border:1px solid #f0c36d;border-radius:8px;padding:10px">

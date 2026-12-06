@@ -6,7 +6,7 @@ SIBILPAY یک API معمولی JSON روی HTTPS است و SDK اجباری ند
 
 | چیز | مقدار |
 |---|---|
-| آدرس پایه | همان `BASE_URL` سرور، مثلا `https://pay.mrsibilman.ir:19055` |
+| آدرس پایه | همان `BASE_URL` سرور، مثلا `https://sibilweb.ir` |
 | کلید API | `sp_live_...` یا `sp_test_...` که یک‌بار در پنل یا ربات ساخته می‌شود |
 | هدر احراز هویت | `Authorization: Bearer <کلید>` |
 | قالب پاسخ | `{"success": true, "data": {...}}` و در خطا `{"success": false, "error": {"code","message"}}` |
@@ -21,7 +21,7 @@ php -m | grep -E '^(curl|json)$'
 ## ۱) ساخت فاکتور
 
 ```bash
-curl -X POST https://pay.mrsibilman.ir:19055/api/v1/invoices \
+curl -X POST https://sibilweb.ir/api/v1/invoices \
   -H "Authorization: Bearer $SIBIL_KEY" \
   -H "Content-Type: application/json" \
   -d '{"amount_rial": 2500000, "order_id": "A-1043", "customer_name": "علی"}'
@@ -37,7 +37,7 @@ curl -X POST https://pay.mrsibilman.ir:19055/api/v1/invoices \
     "status": "pending",
     "amount_rial": 2500000,
     "payable_rial": 2500473,
-    "payment_url": "https://pay.mrsibilman.ir:19055/pay/inv_...",
+    "payment_url": "https://sibilweb.ir/pay/inv_...",
     "expires_at": "2026-11-12T19:40:00+03:30",
     "short_code": "483920"
   }
@@ -51,7 +51,7 @@ curl -X POST https://pay.mrsibilman.ir:19055/api/v1/invoices \
 ## ۲) خواندن وضعیت
 
 ```bash
-curl https://pay.mrsibilman.ir:19055/api/v1/invoices/inv_.../status \
+curl https://sibilweb.ir/api/v1/invoices/inv_.../status \
   -H "Authorization: Bearer $SIBIL_KEY"
 ```
 
@@ -60,7 +60,7 @@ curl https://pay.mrsibilman.ir:19055/api/v1/invoices/inv_.../status \
 ## ۳) تأیید یک‌بارمصرف و رسید
 
 ```bash
-curl -X POST https://pay.mrsibilman.ir:19055/api/v1/invoices/inv_.../verify \
+curl -X POST https://sibilweb.ir/api/v1/invoices/inv_.../verify \
   -H "Authorization: Bearer $SIBIL_KEY"
 ```
 
@@ -69,7 +69,7 @@ curl -X POST https://pay.mrsibilman.ir:19055/api/v1/invoices/inv_.../verify \
 ## ۴) webhook پرداخت
 
 ```bash
-curl -X PATCH https://pay.mrsibilman.ir:19055/api/v1/store \
+curl -X PATCH https://sibilweb.ir/api/v1/store \
   -H "Authorization: Bearer $SIBIL_KEY" \
   -H "Content-Type: application/json" \
   -d '{"webhook_url": "https://shop.example.ir/sibilpay/callback"}'
@@ -123,7 +123,7 @@ http_response_code(200);                               // 2xx = تحویل شد
 ### تست امضا
 
 ```bash
-curl -X POST https://pay.mrsibilman.ir:19055/api/v1/webhook-test \
+curl -X POST https://sibilweb.ir/api/v1/webhook-test \
   -H "Authorization: Bearer $SIBIL_KEY"
 ```
 
@@ -132,14 +132,14 @@ curl -X POST https://pay.mrsibilman.ir:19055/api/v1/webhook-test \
 ## ۵) وصل کردن واریزی نیازمند بررسی
 
 ```bash
-curl "https://pay.mrsibilman.ir:19055/api/v1/strays?limit=25" \
+curl "https://sibilweb.ir/api/v1/strays?limit=25" \
   -H "Authorization: Bearer $SIBIL_KEY"
 
-curl -X POST https://pay.mrsibilman.ir:19055/api/v1/strays/<sms_id>/claim \
+curl -X POST https://sibilweb.ir/api/v1/strays/<sms_id>/claim \
   -H "Authorization: Bearer $SIBIL_KEY" -H "Content-Type: application/json" \
   -d '{"invoice_id": "inv_..."}'
 
-curl -X POST https://pay.mrsibilman.ir:19055/api/v1/strays/<sms_id>/ignore \
+curl -X POST https://sibilweb.ir/api/v1/strays/<sms_id>/ignore \
   -H "Authorization: Bearer $SIBIL_KEY"
 ```
 
@@ -148,7 +148,7 @@ curl -X POST https://pay.mrsibilman.ir:19055/api/v1/strays/<sms_id>/ignore \
 ## ۶) کیف پول کارمزد
 
 ```bash
-curl https://pay.mrsibilman.ir:19055/api/v1/wallet -H "Authorization: Bearer $SIBIL_KEY"
+curl https://sibilweb.ir/api/v1/wallet -H "Authorization: Bearer $SIBIL_KEY"
 ```
 
 پول کارمزد و پول فروشگاه دو حساب جدا هستند: واریزی مشتری به کارت خودت می‌رود و کارمزد از کیف پول کم می‌شود. شارژ کیف پول با فاکتور `kind=wallet_topup` انجام می‌شود و در آمار فروشگاه شمرده نمی‌شود.

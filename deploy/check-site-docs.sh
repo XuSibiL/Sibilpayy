@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # check-site-docs.sh — آیا صفحهٔ مستنداتِ سایتِ فعال، نسخهٔ تازه را نشان می‌دهد؟
 #
-#   bash check-site-docs.sh                       # پیش‌فرض: https://pay.mrsibilman.ir/docs
+#   bash check-site-docs.sh                       # پیش‌فرض: https://sibilweb.ir/docs
 #   bash check-site-docs.sh https://x.tld/docs    # آدرسِ دیگر
 #
 # اگر صفحهٔ قدیمی بود، همین اسکریپت نشان می‌دهد چه چیزی سرو می‌شود، کدام فایل روی
 # دیسک مستندات است، کدام پروسه/پورت آن را می‌دهد و از کدام فایل/مسیر می‌خواند.
 set -uo pipefail
 
-URL="${1:-https://pay.mrsibilman.ir/docs}"
+URL="${1:-https://sibilweb.ir/docs}"
 APP="${SIBILPAY_DIR:-/opt/sibilpay}"
 OUT=/tmp/_site_docs_check.html
 
@@ -53,7 +53,7 @@ if command -v nginx >/dev/null 2>&1; then
     /^[[:space:]]*\}[[:space:]]*$/ {if(inside && found){print buf; found=0} inside=0}
   ' | grep -E "server_name|proxy_pass|root|alias|listen|location|try_files" | head -20
   echo "  --- فایل‌های تنظیمات:"
-  nginx -T 2>/dev/null | grep -E "^# configuration file" | grep -iE "sibil|pay|mrsibilman" | head -5
+  nginx -T 2>/dev/null | grep -E "^# configuration file" | grep -iE "sibil|sibilweb|pay" | head -5
 else
   echo "  nginx نصب نیست"
   if command -v docker >/dev/null 2>&1; then

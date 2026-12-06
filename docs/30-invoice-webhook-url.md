@@ -45,8 +45,8 @@ Content-Type: application/json
     "amount_rial": 900000,
     "payable_rial": 900137,
     "short_code": "7F3K9Q",
-    "payment_url": "https://sibilpay.ir/pay/card/inv_...",
-    "short_payment_url": "https://sibilpay.ir/pay/inv_...",
+    "payment_url": "https://sibilweb.ir/pay/card/inv_...",
+    "short_payment_url": "https://sibilweb.ir/pay/inv_...",
     "webhook_url": "https://shop.example.com/payment/sibilpay_webhook.php"
   }
 }

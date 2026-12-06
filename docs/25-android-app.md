@@ -44,12 +44,12 @@
 
 ```bash
 cd android
-cp local.properties.example local.properties   # یا: echo "apiBaseUrl=https://sibilpay.ir" >> local.properties
+cp local.properties.example local.properties   # یا: echo "apiBaseUrl=https://sibilweb.ir" >> local.properties
 ./gradlew assembleDebug        # app/build/outputs/apk/debug/app-debug.apk
 ./gradlew assembleRelease      # نیازمند keystore
 ```
 
-یا روی سرور: در `install.sh` گزینه build اپ روی سرور را `y` بزن. یا با اسکریپت آماده: `bash android/build-apk.sh https://sibilpay.ir`
+یا روی سرور: در `install.sh` گزینه build اپ روی سرور را `y` بزن. یا با اسکریپت آماده: `bash android/build-apk.sh https://sibilweb.ir`
 
 ### امضای نسخه انتشار
 

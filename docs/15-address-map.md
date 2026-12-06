@@ -12,9 +12,9 @@
 نمونه واقعی، فروشگاهی با slug برابر `shop046806`:
 
 ```
-آدرسِ درگاه   https://pay.mrsibilman.ir/g/shop046806     ← به مشتری / به پنل‌های دیگر
-آدرس پرداخت   https://pay.mrsibilman.ir/pay/inv_9f2c…    ← از payment_url
-آدرسِ API     https://pay.mrsibilman.ir/api/v1            ← فقط در کد
+آدرسِ درگاه   https://sibilweb.ir/g/shop046806    ← به مشتری / به پنل‌های دیگر
+آدرس پرداخت   https://sibilweb.ir/pay/inv_9f2c…   ← از payment_url
+آدرسِ API     https://sibilweb.ir/api/v1          ← فقط در کد
 ```
 
 ## قاعده اصلی
